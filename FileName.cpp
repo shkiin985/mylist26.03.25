@@ -16,7 +16,7 @@ public:
 	}
 	int get(int index) {
 		if (index < 0 || index >= size)return -1;
-		ListNode* cur = dummyHead->next;
+		ListNode* cur = dummyHead;
 		for (int i = 0; i <= index; i++) {
 			cur = cur->next;
 		}
@@ -43,7 +43,7 @@ public:
 	void deleteAtIndex(int index) {
 		if (index < 0 || index >= size)return;
 		ListNode* cur = dummyHead;
-		for (int i = 0; i < size; i++) {
+		for (int i = 0; i < index; i++) {
 			cur = cur->next;
 		}
 		ListNode* delNode = cur->next;
@@ -59,9 +59,10 @@ int main() {
 	obj->addAtHead(1);
 	obj->addAtTail(2);
 	cout << "在1号位插入2" << "\n";
-	obj->addAtIndex(1, 2);
+	obj->addAtIndex(1, 3);
 	cout << "获取1号位的元素为：" << obj->get(1) << "\n";
 	cout << "删除1号位的元素" << "\n";
+	obj->deleteAtIndex(1);
 	cout << "现在的1号位的元素为：" << obj->get(1) << "\n";
 	cout << "运行结束" << "\n";
 	delete obj;
